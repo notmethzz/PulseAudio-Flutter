@@ -36,6 +36,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - run: choco install unzip -y
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -54,6 +55,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - run: flutter config --no-enable-swift-package-manager
       - run: flutter create --platforms=ios .
       - run: flutter pub get
       - run: flutter build ios --release --no-codesign
