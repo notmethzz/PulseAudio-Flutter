@@ -19,6 +19,13 @@ jobs:
           channel: stable
       - run: flutter create --platforms=android .
       - run: flutter pub get
+      - name: Add JitPack for spotify_sdk
+        run: |
+          if [ -f android/build.gradle.kts ]; then
+            sed -i 's|mavenCentral()|mavenCentral()\n        maven { url = uri("https://jitpack.io") }|g' android/build.gradle.kts
+          elif [ -f android/build.gradle ]; then
+            sed -i 's|mavenCentral()|mavenCentral()\n        maven { url "https://jitpack.io" }|g' android/build.gradle
+          fi
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
